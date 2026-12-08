@@ -1,0 +1,35 @@
+60000 pooled edges, S=2, n=1000; empirical Spearman rho(a,b) = +0.0298
+grid 4x4:
+  gamma=0.00: chi2=   67.3   TV(k,1)=0.0000   Spearman=-0.0000   k/D increasing in a: True, decreasing in b: True
+  gamma=0.50: chi2=   37.2   TV(k,1)=0.0042   Spearman=+0.0113   k/D increasing in a: True, decreasing in b: True
+  gamma=0.75: chi2=   27.2   TV(k,1)=0.0064   Spearman=+0.0169   k/D increasing in a: True, decreasing in b: True
+  gamma=1.00: chi2=   20.5   TV(k,1)=0.0085   Spearman=+0.0226   k/D increasing in a: True, decreasing in b: True
+  gamma=1.25: chi2=   17.3   TV(k,1)=0.0106   Spearman=+0.0282   k/D increasing in a: True, decreasing in b: True
+  gamma=1.50: chi2=   17.4   TV(k,1)=0.0127   Spearman=+0.0338   k/D increasing in a: True, decreasing in b: True
+  gamma=1.75: chi2=   20.9   TV(k,1)=0.0148   Spearman=+0.0394   k/D increasing in a: True, decreasing in b: True
+  gamma=2.00: chi2=   27.7   TV(k,1)=0.0169   Spearman=+0.0450   k/D increasing in a: True, decreasing in b: True
+  gamma=3.00: chi2=   88.6   TV(k,1)=0.0253   Spearman=+0.0673   k/D increasing in a: True, decreasing in b: True
+grid 5x5:
+  gamma=0.00: chi2=   83.0   TV(k,1)=0.0000   Spearman=-0.0000   k/D increasing in a: True, decreasing in b: True
+  gamma=0.50: chi2=   52.1   TV(k,1)=0.0042   Spearman=+0.0113   k/D increasing in a: True, decreasing in b: True
+  gamma=0.75: chi2=   42.0   TV(k,1)=0.0064   Spearman=+0.0169   k/D increasing in a: True, decreasing in b: True
+  gamma=1.00: chi2=   35.5   TV(k,1)=0.0085   Spearman=+0.0226   k/D increasing in a: True, decreasing in b: True
+  gamma=1.25: chi2=   32.5   TV(k,1)=0.0106   Spearman=+0.0282   k/D increasing in a: True, decreasing in b: True
+  gamma=1.50: chi2=   32.9   TV(k,1)=0.0127   Spearman=+0.0338   k/D increasing in a: True, decreasing in b: True
+  gamma=1.75: chi2=   37.0   TV(k,1)=0.0148   Spearman=+0.0394   k/D increasing in a: True, decreasing in b: True
+  gamma=2.00: chi2=   44.5   TV(k,1)=0.0169   Spearman=+0.0450   k/D increasing in a: True, decreasing in b: True
+  gamma=3.00: chi2=  109.9   TV(k,1)=0.0253   Spearman=+0.0673   k/D increasing in a: True, decreasing in b: True
+monotonicity of k_gamma/D on the grid (Open problem 2):
+  gamma= 0.00: min difference of k/D along a +2.78e-04, max difference along b -2.78e-04
+  gamma= 0.50: min difference of k/D along a +3.01e-04, max difference along b -3.01e-04
+  gamma= 1.00: min difference of k/D along a +3.23e-04, max difference along b -3.23e-04
+  gamma= 1.50: min difference of k/D along a +3.45e-04, max difference along b -3.45e-04
+  gamma= 2.00: min difference of k/D along a +3.65e-04, max difference along b -3.65e-04
+  gamma= 2.50: min difference of k/D along a +3.73e-04, max difference along b -3.73e-04
+  gamma= 3.00: min difference of k/D along a +4.59e-05, max difference along b -4.59e-05
+  gamma= 3.05: min difference of k/D along a +1.48e-05, max difference along b -1.48e-05
+  gamma= 3.07: min difference of k/D along a +2.39e-06, max difference along b -2.39e-06
+  gamma= 3.08: min difference of k/D along a -3.77e-06, max difference along b +3.77e-06
+  gamma= 3.10: min difference of k/D along a -1.61e-05, max difference along b +1.61e-05
+  gamma= 4.00: min difference of k/D along a -5.22e-04, max difference along b +5.22e-04
+  gamma=10.00: min difference of k/D along a -2.00e-03, max difference along b +2.00e-03

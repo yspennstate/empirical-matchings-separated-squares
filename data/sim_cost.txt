@@ -1,0 +1,6 @@
+seed 20261208; X=n(C_n-Dbar_n), Y=(1/4)int G_n^2, dev=<(sqrt n d - D G_n(u)/2)^2>
+n=  100 reps= 400  mean X=0.0834  mean Y=0.0830  mean|X-Y|=0.0049  mean dev=0.0531  (1s)
+n=  400 reps= 100  mean X=0.0699  mean Y=0.0709  mean|X-Y|=0.0028  mean dev=0.0258  (6s)
+n= 1000 reps=  30  mean X=0.0903  mean Y=0.0910  mean|X-Y|=0.0017  mean dev=0.0194  (24s)
+n= 2000 reps=  20  mean X=0.0809  mean Y=0.0809  mean|X-Y|=0.0012  mean dev=0.0126  (133s)
+n= 4000 reps=   4  mean X=0.0579  mean Y=0.0585  mean|X-Y|=0.0009  mean dev=0.0068  (188s)

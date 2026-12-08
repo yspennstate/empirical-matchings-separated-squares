@@ -1,0 +1,602 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dtv}{d_{\mathrm{TV}}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\Lip}{\operatorname{Lip}}
+
+\title[Empirical matchings between separated squares]{Empirical Euclidean matchings between separated squares do not converge to a transport map}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $X_1,\dots,X_n$ be independent uniform points in $[0,1]^2$ and $Y_1,\dots,Y_n$ independent uniform points in $[2,3]\times[0,1]$, and let $\pi_n$ be the empirical plan of the permutation minimizing the total Euclidean length. Every coupling that keeps the vertical coordinate fixed is optimal for the population problem, and del Barrio, Gonz\'alez-Sanz, Loubes and Rodr\'iguez-V\'itores asked for the limit of $\pi_n$. We do not find it, but we show that no subsequential limit in distribution of $\pi_n$ is a transport map, not even a random one. Almost surely, on almost every horizontal transport ray, the limiting coupling of the horizontal coordinates $(a,b)$ has a density $\varrho$ such that $\varrho/(2+b-a)$ is nondecreasing in $a$ and nonincreasing in $b$, and its total variation distance from the independent coupling is at most $\log 2-\frac12$. This excludes the translation selected by the quadratic secondary problem and the reflection selected by concave perturbations of the cost. When the gap between the squares tends to infinity at any rate, $\pi_n$ converges in probability to the independent coupling on each ray. We also show that the optimal mean length $C_n$ satisfies $n(C_n-\bar D_n)=\frac14\int_0^1G_n^2+o_p(1)$, where $\bar D_n$ is the mean horizontal distance and $G_n$ is the difference of the two empirical processes of the heights. In particular $\E C_n=2+1/(12n)+o(1/n)$. Every population-optimal plan, maps included, is the limit of permutations whose mean cost is within $o_p(1/n)$ of $C_n$, so the cost to this order does not determine the limit. Convergence of $\pi_n$ to a deterministic plan has been announced in a recent unrefereed preprint by W.~Lyu; our results are independent of it and give properties that every limit must have. An explicit description of the limit remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $X_i=(a_i,u_i)$, $1\le i\le n$, be independent and uniform on $[0,1]^2$, and let $Y_j=(2+b_j,v_j)$, $1\le j\le n$, be independent and uniform on $[2,3]\times[0,1]$ and independent of the $X_i$. Thus $a_i,u_i,b_j,v_j$ are $4n$ independent uniform variables on $[0,1]$. Let $\sigma_n$ be a permutation minimizing $\sum_i|X_i-Y_{\sigma(i)}|$, let
+\[
+ \pi_n=\frac1n\sum_{i=1}^n\delta_{(X_i,Y_{\sigma_n(i)})}
+\]
+be its empirical plan and $C_n=\frac1n\sum_i|X_i-Y_{\sigma_n(i)}|$ its mean length. In their survey of distributional limit theory for optimal transport, del Barrio, Gonz\'alez-Sanz, Loubes and Rodr\'iguez-V\'itores~\cite[Section~7, Problem~4]{dBGLR} ask for the limit of $\pi_n$ as $n\to\infty$, crediting the question to Santambrogio's book~\cite{San15}. They note that the population problem has many solutions: since $|x-y|\ge y_1-x_1$ and $\int(y_1-x_1)\,d\pi=2$ for every coupling $\pi$, the optimal couplings are exactly those with $x_2=y_2$ almost surely, while the empirical plan is almost surely a map. The empirical plan therefore has to select one of infinitely many population optima, and the question is which.
+
+Several selection principles for the distance cost are known, and each gives a different answer here. On each horizontal ray of the population problem the source is uniform on a segment of length one and the target is uniform on a disjoint segment of length one, two units further right. Perturbing the cost to $|x-y|^{p}$ with $p\downarrow1$~\cite{AP03}, or solving the secondary problem with the quadratic cost~\cite[Section~3.1]{San15}, selects the ray-monotone map, which here is the translation $b=a$. Increasing strictly concave perturbations select the excursion coupling on each ray~\cite[Theorem~1]{Kan26} (in one dimension~\cite[Corollary~0.2]{Jui20}), which for two separated segments is the reflection $b=1-a$; Ley~\cite[Section~1, p.~8]{Ley25} records the three one-dimensional selections (translation, reflection and, for entropic regularization, the product coupling) for two adjacent uniform segments; the same holds for separated ones. In dimension two, for marginals with Lipschitz densities, the plan selected by entropic regularization is described on each ray by a constrained entropic problem with cost $-\frac12\log|x-y|$~\cite[Section~1 and Corollary~1.12]{NZ26}. The uniform laws on squares are not covered by that hypothesis, but the same formula is the natural candidate here. A different description is given in~\cite[Theorem~1.1]{AG25}; see the discussion in~\cite[Section~1]{NZ26}. Our first result rules out the first two candidates for the exact empirical optimizer and shows that no map at all can arise.
+
+\subsection{Coordinates}
+
+Write $D=2+b-a$ for the horizontal length of an edge from $(a,u)$ to $(2+b,v)$ and $d=v-u$ for its vertical displacement. Since every coupling with $u=v$ is a population optimum and the source and target laws are uniform, a population-optimal plan is the same as the law of a triple $(a,b,w)$ in $[0,1]^3$ whose marginals in $(a,w)$ and in $(b,w)$ are both uniform on $[0,1]^2$, the plan being the image of this law under $(a,b,w)\mapsto((a,w),(2+b,w))$. We disintegrate such a law as $da\,dw\,K_{a,w}(db)$; the kernel $K_{a,w}$ is the horizontal coupling on the ray at height $w$.
+
+\begin{theorem}\label{thm:main}
+Let $\Pi$ be the limit in distribution of $\pi_{n'}$ along some deterministic subsequence $n'\to\infty$. Almost surely, $\Pi$ is a population-optimal plan whose kernel has the following properties.
+\begin{enumerate}
+\item[(a)] For almost every $w$ and almost every $0<a<s<1$, as measures in $b$,
+\begin{equation}\label{eq:shift}
+ K_{s,w}(db)\ \ge\ \frac{2+b-s}{2+b-a}\,K_{a,w}(db).
+\end{equation}
+\item[(b)] The law of $(a,b,w)$ under $\Pi$ has a density $\varrho(a,b,w)$ with respect to $da\,db\,dw$, and $\varrho/D$ is nondecreasing in $a$ and nonincreasing in $b$ in the almost-everywhere sense: for almost every $w$, $\varrho(s,b,w)/(2+b-s)\ge\varrho(a,b,w)/(2+b-a)$ for almost every $(a,s,b)$ with $a<s$, and $\varrho(a,t,w)/(2+t-a)\le\varrho(a,b,w)/(2+b-a)$ for almost every $(a,b,t)$ with $b<t$.
+\item[(c)] For almost every $w$,
+\begin{equation}\label{eq:tv}
+ \dtv\bigl(\varrho(a,b,w)\,da\,db,\ da\,db\bigr)\le\log2-\tfrac12=0.19314\ldots,
+\end{equation}
+where $\dtv(P,Q)=\sup_E|P(E)-Q(E)|$.
+\end{enumerate}
+In particular $\Pi(\operatorname{graph}T)=0$ for every Borel map $T$, so $\Pi$ is almost surely not induced by a map. The translation $b=a$ and the reflection $b=1-a$ are not limits of $\pi_n$, even in distribution.
+\end{theorem}
+
+Under the independent coupling the probability that $|b-a|>\frac14$ is $\frac9{16}$, so by~\eqref{eq:tv} every limit moves at least $\frac9{16}-(\log2-\frac12)>0.369$ of the mass on almost every ray more than a quarter unit away from the translation. Property (b) does not fix the sign of the dependence between $a$ and $b$ (Remark~\ref{rem:example}).
+
+If the gap is a parameter, the same argument gives an explicit bound, and when the gap grows the limit is identified.
+
+\begin{corollary}\label{cor:gap}
+Replace the target square by $[S,S+1]\times[0,1]$ with $S>1$, and record the horizontal target coordinate as $b=y_1-S$.
+\begin{enumerate}
+\item[(a)] For fixed $S$, Theorem~\ref{thm:main} holds with $D=S+b-a$, and the right side of~\eqref{eq:tv} is replaced by
+\[
+ \int_0^1\frac{(1-a)^2}{S-a}\,da=\frac12-(S-1)+(S-1)^2\log\frac S{S-1}=\frac1{3S}+O(S^{-2}).
+\]
+\item[(b)] If $S=S_n$ is deterministic and $S_n\to\infty$ at any rate, then the empirical plan in the coordinates $((a,u),(b,v))$ converges weakly in probability to the law of $((A,W),(B,W))$, where $A,B,W$ are independent and uniform on $[0,1]$.
+\end{enumerate}
+\end{corollary}
+
+Our second result concerns the cost. Let $\ip{\cdot}$ denote the average over the $n$ edges of a permutation, so that $C_n=\ip{\sqrt{D^2+d^2}}$ for $\sigma_n$. The horizontal part $\ip D=2+\bar b-\bar a=:\bar D_n$ does not depend on the permutation. Let $F_U$ and $F_V$ be the empirical distribution functions of the source heights $u_i$ and the target heights $v_j$, and
+\[
+ G_n=\sqrt n\,(F_U-F_V).
+\]
+
+\begin{theorem}\label{thm:cost}
+For the optimal permutation $\sigma_n$, in probability,
+\begin{equation}\label{eq:cost}
+ n(C_n-\bar D_n)-\frac14\int_0^1G_n(t)^2\,dt\to0,
+ \qquad
+ \Big\langle\Big(\sqrt n\,d-\frac12D\,G_n(u)\Big)^2\Big\rangle\to0 .
+\end{equation}
+Consequently $n(C_n-\bar D_n)$ converges in law to $\frac12\int_0^1B(t)^2\,dt$ for a standard Brownian bridge $B$, and
+\[
+ \E C_n=2+\frac1{12n}+o\Big(\frac1n\Big).
+\]
+Moreover, for every population-optimal plan $\pi$ there are permutations $\tau_n$, depending on the sample and on independent auxiliary randomness, whose empirical plans converge weakly in probability to $\pi$ and whose mean lengths are $C_n+o_p(1/n)$.
+\end{theorem}
+
+The second statement in~\eqref{eq:cost} says that the optimal vertical displacement is $d\approx DG_n(u)/(2\sqrt n)$: the vertical imbalance of the two samples is carried preferentially by long edges, for which a vertical displacement is cheaper. The last statement shows that Theorem~\ref{thm:cost} cannot be used to identify the limit: the translation, which Theorem~\ref{thm:main} excludes, is approached by permutations whose cost is optimal up to $o_p(1/n)$. Whatever selects the limit acts at a smaller order of the mean cost.
+
+\begin{remark}\label{rem:cvm}
+Let $T_n=\frac n2\int(F_U-F_V)^2\,dH_{2n}$ be the two-sample Cram\'er--von Mises statistic of the heights, $H_{2n}$ being the pooled empirical distribution function. In the proof of Theorem~\ref{thm:cost}, $G_n^2=4h^2+o_p(1)$ uniformly for a Lipschitz function $h$ with $\|h\|_\infty=O_p(1)$ and $\Lip(h)=O_p(n^{1/8})$, so $\int G_n^2\,dH_{2n}=\int G_n^2\,dt+o_p(1)$ by the estimate~\eqref{eq:intdF} below. Hence $n(C_n-\bar D_n)=\frac12T_n+o_p(1)$: to second order, the excess length of the optimal matching is half the two-sample Cram\'er--von Mises statistic of the heights, whose limit law $\int B^2$ was obtained by Rosenblatt~\cite{Ros52}; see also Anderson~\cite{And62}.
+\end{remark}
+
+\subsection{What is new}
+
+The facts used as input are known: the description of the population optima and the fact that the empirical plan is almost surely a map are noted in~\cite[Section~7]{dBGLR} (uniqueness also follows from~\cite[Proposition~6.8]{KMZ20}, and we give a two-line proof in Lemma~\ref{lem:unique}); the fact that the population-level selection depends on the perturbation (ray-monotone for convex perturbations~\cite[Section~3.1]{San15}, excursion coupling for concave ones~\cite[Theorem~1]{Kan26}, an entropic plan on each ray for entropic regularization~\cite[Corollary~1.12]{NZ26}, \cite[Theorem~1.1]{AG25}, and in one dimension~\cite{DML18} and~\cite[Theorems~A and~B]{Ley25}); the instability of the ray-monotone selector under weak convergence of the marginals~\cite[Theorem~1.2]{Gwo26}; the fact that limit laws for empirical optimal solutions of degenerate linear programs depend on how the optimizer is chosen~\cite{KMZ20}; the stability of the entropic selection when the marginals are replaced by samples, provided the sampling error in $W_1$ is $o(\varepsilon)$ for the regularization parameter $\varepsilon$~\cite[Theorem~1.10]{NZ26}; and the classical limit theory of one-dimensional empirical processes~\cite{Bil99,DKW56,Mas90,Ros52,And62}. Except for~\cite{Lyu26}, none of these concerns the exact empirical optimizer, which is the case $\varepsilon=0$ of the entropic problem with sampled marginals. New here are: that every limit point of the exact empirical plan is diffuse on almost every ray, with the monotonicity of Theorem~\ref{thm:main}(b) and the bound~\eqref{eq:tv}, so that no limit point is a map; the identification of the limit when the gap grows at an arbitrary rate (Corollary~\ref{cor:gap}); and the second-order expansion of the optimal cost with the law of the vertical displacements, the value $1/(12n)$ and the fact that every population optimum is attained to this order (Theorem~\ref{thm:cost}). The main tool for the first part is a monotonicity of the joint density of a few sampled optimal edges under shortening one of them (Lemma~\ref{lem:density}), combined with an exchangeability argument that passes it to a random limit (Lemma~\ref{lem:limit}). In a preprint posted on 12 October 2026, Lyu~\cite[Theorem~1.1]{Lyu26} announces that $\pi_n$ converges weakly in probability to a deterministic height-preserving plan. Its horizontal coupling $\kappa_\infty$ does not depend on the height and is described as the source-Palm law of a stationary local matching. That work does not state whether $\kappa_\infty$ is a map or has a density. Our results do not use it; if it holds, Theorem~\ref{thm:main} applies to $\kappa_\infty$. We do not prove convergence, and an explicit description of the limit is not known.
+
+\subsection*{Notation}
+All limits are as $n\to\infty$ along the full sequence unless a subsequence is named. For random variables $Z_n$ and numbers $r_n>0$, $Z_n=O_p(r_n)$ and $Z_n=o_p(r_n)$ have their usual meaning; a statement holds ``with high probability'' if its probability tends to one. Weak convergence in probability of random measures $\mu_n$ to a deterministic $\mu$ means $\int\varphi\,d\mu_n\to\int\varphi\,d\mu$ in probability for every bounded continuous $\varphi$. Except in Section~\ref{sec:gap}, $1\le D\le3$ and $|d|\le1$ throughout.
+
+\section{Preliminaries}
+
+\begin{lemma}\label{lem:unique}
+Almost surely the optimal permutation is unique.
+\end{lemma}
+
+\begin{proof}
+For permutations $\sigma\ne\tau$ the difference $\Delta=\sum_i|X_i-Y_{\sigma(i)}|-\sum_i|X_i-Y_{\tau(i)}|$ is a real-analytic function of the $4n$ coordinates on the interior of $([0,1]^2)^n\times([2,3]\times[0,1])^n$, since all distances there are at least one. Choose $i$ with $\sigma(i)\ne\tau(i)$. The gradient of $\Delta$ in $X_i$ is the difference of the unit vectors from $Y_{\sigma(i)}$ and from $Y_{\tau(i)}$ to $X_i$, which is nonzero unless $X_i$, $Y_{\sigma(i)}$ and $Y_{\tau(i)}$ are collinear. So $\Delta$ is not identically zero, its zero set is Lebesgue-null, and a finite union over pairs of permutations is null.
+\end{proof}
+
+For $D\ge1$ and real $d$ let
+\begin{equation}\label{eq:H}
+ H_D(d)=\sqrt{D^2+d^2}-D=\frac{d^2}{\sqrt{D^2+d^2}+D}.
+\end{equation}
+For $1\le D\le3$ and $|d|\le1$ the denominator lies in $[2,3+\sqrt{10}]$, so $d^2/(3+\sqrt{10})\le H_D(d)\le d^2/2$. For every permutation,
+\begin{equation}\label{eq:split}
+ \ip{\sqrt{D^2+d^2}}=\bar D_n+\ip{H_D(d)},
+\end{equation}
+so $\sigma_n$ minimizes $\ip{H_D(d)}$, and $n(C_n-\bar D_n)=n\ip{H_D(d)}$ for $\sigma_n$.
+
+Let $\alpha_U=\sqrt n(F_U-\mathrm{id})$ and $\alpha_V=\sqrt n(F_V-\mathrm{id})$ be the two uniform empirical processes of the heights, so $G_n=\alpha_U-\alpha_V$. Let $u_{(1)}<\dots<u_{(n)}$ and $v_{(1)}<\dots<v_{(n)}$ be the ordered heights (ties have probability zero). Since $F_U(u_{(i)})=i/n$,
+\begin{equation}\label{eq:sorted}
+ \sqrt n\,|u_{(i)}-i/n|=|\alpha_U(u_{(i)})|\le\|\alpha_U\|_\infty,\qquad
+ \sqrt n\max_i|u_{(i)}-v_{(i)}|\le\|\alpha_U\|_\infty+\|\alpha_V\|_\infty .
+\end{equation}
+By the Dvoretzky--Kiefer--Wolfowitz inequality with Massart's constant~\cite{DKW56,Mas90}, $\Pb(\|\alpha_U\|_\infty>\lambda)\le2e^{-2\lambda^2}$ for all $\lambda>0$, and likewise for $\alpha_V$.
+
+\begin{lemma}\label{lem:sorted}
+Let $\varsigma_n$ match the $i$-th lowest source with the $i$-th lowest target. Then $n\ip{H_D(d)}_{\varsigma_n}\le\frac12(\|\alpha_U\|_\infty+\|\alpha_V\|_\infty)^2$. Consequently, for the optimal permutation, $n\ip{H_D(d)}=O_p(1)$ and $n\ip{d^2}\le(3+\sqrt{10})\,n\ip{H_D(d)}=O_p(1)$.
+\end{lemma}
+
+\begin{proof}
+Use $H_D(d)\le d^2/2$, \eqref{eq:sorted}, and the optimality of $\sigma_n$ for $\ip{H_D(d)}$.
+\end{proof}
+
+For an edge from $(a,u)$ to $(2+b,v)$ let
+\begin{equation}\label{eq:coords}
+ \theta=\frac{v-u}{2+b-a},\qquad w=u+\Big(\frac32-a\Big)\theta
+\end{equation}
+be its slope and the height at which it crosses the vertical line $x_1=\frac32$. Then $u=w+(a-\frac32)\theta$ and $v=w+(b+\frac12)\theta$. For fixed $(a,b)$ the map $(w,\theta)\mapsto(u,v)$ is linear with determinant $(b+\frac12)-(a-\frac32)=D$, so
+\begin{equation}\label{eq:jac}
+ du\,dv=D\,dw\,d\theta .
+\end{equation}
+Since $\frac32$ lies between $a$ and $2+b$, $w$ lies between $u$ and $v$, and $|w-u|\le|d|$.
+
+\begin{lemma}\label{lem:limitopt}
+Let $\mu_n$ be the empirical law of $(a,b,w)$ over the $n$ edges of $\sigma_n$. Along any deterministic subsequence, $(\pi_n,\mu_n)$ has a further subsequence converging jointly in distribution, and every such joint limit $(\Pi,\mu)$ satisfies, almost surely: $\mu$ has uniform marginals in $(a,w)$ and in $(b,w)$, and $\Pi$ is the image of $\mu$ under $(a,b,w)\mapsto((a,w),(2+b,w))$. In particular $\Pi$ is a population-optimal plan.
+\end{lemma}
+
+\begin{proof}
+The spaces of probability measures on the compact sets involved are compact metric, which gives the joint subsequence. Let $\beta_{BL}$ be the bounded-Lipschitz distance. The image $\tilde\mu_n$ of $\pi_n$ under $((a,u),(2+b,v))\mapsto(a,b,u)$ satisfies $\beta_{BL}(\mu_n,\tilde\mu_n)\le\ip{|w-u|}\le\ip{d^2}^{1/2}\to0$ in probability by Lemma~\ref{lem:sorted}, and $\int(u-v)^2\,d\pi_n=\ip{d^2}\to0$. In the limit, $\Pi$ is carried by $\{u=v\}$ and $\mu$ is the image of $\Pi$ under $((a,u),(2+b,v))\mapsto(a,b,u)$. The marginals of $\pi_n$ are the two empirical measures, which converge weakly to the uniform laws almost surely, so the marginals of $\Pi$ are uniform; this gives the uniform $(a,w)$ and $(b,w)$ marginals of $\mu$, and population optimality was shown in the introduction.
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1.1}}
+
+\subsection{Shortening a marked edge}
+
+\begin{lemma}\label{lem:shorten}
+Let $\sigma$ be the unique optimal permutation for a configuration $(x_1,\dots,x_n;y_1,\dots,y_n)$. Replace $x_1$ by a point $x_1'$ of the source square on the segment $[x_1,y_{\sigma(1)}]$. Then $\sigma$ is the unique optimal permutation of the new configuration. The same holds when a target $y_{\sigma(1)}$ is moved to a point of the target square on the segment $[x_1,y_{\sigma(1)}]$.
+\end{lemma}
+
+\begin{proof}
+The cost of $\sigma$ decreases by exactly $|x_1-x_1'|$. For any $\tau$ the cost changes by $|x_1'-y_{\tau(1)}|-|x_1-y_{\tau(1)}|\ge-|x_1-x_1'|$, by the triangle inequality. Hence the cost of $\tau$ minus the cost of $\sigma$ does not decrease, and every strict inequality is preserved. The target case is identical.
+\end{proof}
+
+In the coordinates $(a,b,w,\theta)$ of~\eqref{eq:coords}, increasing $a$ to $a'\le1$ at fixed $(b,w,\theta)$ moves the source along its own edge towards the target. The new source height is a convex combination of $u$ and $v$, so it lies in $[0,1]$ and the new source lies in the source square. Likewise, decreasing $b$ to $b'\ge0$ at fixed $(a,w,\theta)$ moves the target along the edge towards the source.
+
+\subsection{Sampled edges}
+
+Fix $1\le k\le n$. Given the sample, choose $k$ distinct indices $I_1,\dots,I_k$ uniformly among the $(n)_k=n(n-1)\cdots(n-k+1)$ ordered choices, independently of the sample, and let $E_l=(X_{I_l},Y_{\sigma_n(I_l)})$ be the corresponding optimal edges. For edges $e_1,\dots,e_k$ with $e_l=(x_l,y_l)$ let
+\[
+ P_{n,k}(e_1,\dots,e_k)=\Pb\big(\sigma_n\text{ is unique and }\sigma_n(l)=l\text{ for }l\le k\ \big|\ X_l=x_l,\ Y_l=y_l,\ l\le k\big),
+\]
+the probability being over the other $2(n-k)$ points, and $P_{n,k}=0$ if some $x_l$ or $y_l$ lies outside its square.
+
+\begin{lemma}\label{lem:density}
+In the coordinates $(a_l,b_l,w_l,\theta_l)_{l\le k}$ the law of $(E_1,\dots,E_k)$ has the density
+\[
+ q_{n,k}=(n)_k\prod_{l=1}^kD_l\;P_{n,k}.
+\]
+For fixed $(b_1,w_1,\theta_1)$ and fixed $e_2,\dots,e_k$, the function $a_1\mapsto P_{n,k}$ is nondecreasing on $[0,1]$, and for fixed $(a_1,w_1,\theta_1)$ and $e_2,\dots,e_k$ the function $b_1\mapsto P_{n,k}$ is nonincreasing on $[0,1]$. Consequently the density of $(a_l,b_l,w_l)_{l\le k}$,
+\[
+ \bar q_{n,k}=\int q_{n,k}\,d\theta_1\cdots d\theta_k ,
+\]
+satisfies: $\bar q_{n,k}/D_1$ is nondecreasing in $a_1\in[0,1]$ and nonincreasing in $b_1\in[0,1]$, everything else fixed.
+\end{lemma}
+
+\begin{proof}
+For a Borel set $A$ of $k$-tuples of edges, by Lemma~\ref{lem:unique},
+\[
+ \Pb((E_l)_l\in A)=\frac1{(n)_k}\sum_{(i_l)}\sum_{(j_l)}\Pb\big((X_{i_l},Y_{j_l})_l\in A,\ \sigma_n(i_l)=j_l\ \forall l\big),
+\]
+the sums running over ordered $k$-tuples of distinct indices. By exchangeability of the $X_i$ and of the $Y_j$ each of the $(n)_k^2$ terms equals $\Pb((X_l,Y_l)_{l\le k}\in A,\ \sigma_n(l)=l\ \forall l\le k)=\int_AP_{n,k}\prod_l dx_l\,dy_l$, because the densities of the points are one on their squares. This gives the density $(n)_kP_{n,k}$ in the coordinates $(a_l,u_l,b_l,v_l)$, and~\eqref{eq:jac} gives $q_{n,k}$. If $a_1<a_1'\le1$ and the configuration at $a_1$ is admissible, then by Lemma~\ref{lem:shorten} applied to each realization of the other $2(n-k)$ points the event defining $P_{n,k}$ at $a_1$ is contained in the event at $a_1'$; if it is not admissible, $P_{n,k}=0$ at $a_1$. This proves the monotonicity in $a_1$, and the case of $b_1$ is the same. Finally $\bar q_{n,k}/D_1=(n)_k\int\prod_{l\ge2}D_l\,P_{n,k}\,d\theta$, since $D_1$ does not depend on the slopes, and the integrand is monotone pointwise.
+\end{proof}
+
+\subsection{Passing to a random limit}
+
+For $0<e<1$ let $\mathcal F_e$ be the set of continuous functions $f\ge0$ on $\mathbb R\times[0,1]^2$ whose support is contained in $[\delta,1-e-\delta]\times[0,1]^2$ for some $\delta>0$. For $f\in\mathcal F_e$ put
+\[
+ \psi_{f,e}(a,b,w)=\frac{f(a-e,b,w)-f(a,b,w)}{2+b-a},\qquad
+ \Lambda_{f,e}(\mu)=\int\psi_{f,e}\,d\mu ,
+\]
+a continuous function on $[0,1]^3$ and a continuous functional on the space $\mathcal P$ of probability measures on $[0,1]^3$ with the weak topology.
+
+\begin{lemma}\label{lem:limit}
+Let $\mu$ be a limit in distribution of $\mu_{n'}$ along a deterministic subsequence. Almost surely, $\Lambda_{f,e}(\mu)\ge0$ for every $e\in(0,1)$ and every $f\in\mathcal F_e$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: finite $n$.} Let $Z_l=(a,b,w)(E_l)$. For every bounded measurable $g\ge0$ on $([0,1]^3)^{k-1}$, Lemma~\ref{lem:density} and the substitution $a_1\mapsto a_1+e$ in the first term give
+\[
+ \E\big[\psi_{f,e}(Z_1)g(Z_2,\dots,Z_k)\big]
+ =\int f(a_1,b_1,w_1)\Big[\frac{\bar q_{n,k}}{D_1}\Big|_{a_1+e}-\frac{\bar q_{n,k}}{D_1}\Big|_{a_1}\Big]g\,dz\ \ge0,
+\]
+because $f$ vanishes unless $0<a_1<a_1+e<1$. Here we wrote $\psi_{f,e}(z_1)\bar q_{n,k}(z)=\big(f(a_1-e,b_1,w_1)-f(a_1,b_1,w_1)\big)(\bar q_{n,k}/D_1)(z)$ and substituted $a_1\mapsto a_1+e$ in the term containing $f(a_1-e,b_1,w_1)$.
+
+\emph{Step 2: sampling with replacement.} Conditionally on the sample, $(Z_1,\dots,Z_k)$ is drawn without replacement from the $n$ atoms of $\mu_n$; drawing with replacement gives $\mu_n^{\otimes k}$, and the two laws differ in total variation by at most the probability $k(k-1)/(2n)$ of a repeated index. Hence for continuous $g\ge0$,
+\[
+ \E\Big[\int\psi_{f,e}\otimes g\,d\mu_n^{\otimes k}\Big]\ge-2\|\psi_{f,e}\|_\infty\|g\|_\infty\frac{k(k-1)}{2n}.
+\]
+The functional $\nu\mapsto\int\psi_{f,e}\otimes g\,d\nu^{\otimes k}$ is bounded and continuous on $\mathcal P$, so along the subsequence $\E[\Lambda_{f,e}(\mu)\int g\,d\mu^{\otimes(k-1)}]\ge0$.
+
+\emph{Step 3: conditioning on the limit.} Let $\Phi\ge0$ be bounded and continuous on $\mathcal P$ and take $g(z_2,\dots,z_k)=\Phi\big(\frac1{k-1}\sum_{l=2}^k\delta_{z_l}\big)$, which is continuous. For fixed $\nu\in\mathcal P$, the empirical measure of $k-1$ independent draws from $\nu$ converges weakly to $\nu$ almost surely as $k\to\infty$ (Varadarajan's theorem~\cite[Theorem~11.4.1]{Dud02}), so $\int g\,d\nu^{\otimes(k-1)}\to\Phi(\nu)$ by bounded convergence. Bounded convergence in the randomness of $\mu$ gives $\E[\Lambda_{f,e}(\mu)\Phi(\mu)]\ge0$. With $\Phi=(-\Lambda_{f,e})_+$ this reads $-\E[(\Lambda_{f,e}(\mu)_-)^2]\ge0$, so $\Lambda_{f,e}(\mu)\ge0$ almost surely.
+
+\emph{Step 4: all $f$ and $e$ at once.} Fix a countable set $\mathcal C$ of functions $f$ that are products $f=\phi_1(a)\phi_2(b)\phi_3(w)$ of nonnegative piecewise-linear functions with rational nodes. By Step~3 there is an event of probability one on which $\Lambda_{f,e}(\mu)\ge0$ for all rational $e$ and all $f\in\mathcal C\cap\mathcal F_e$. For fixed $\mu$ and $f$, the map $e\mapsto\Lambda_{f,e}(\mu)$ is continuous on the set of $e$ with $f\in\mathcal F_e$, which is an interval $(0,e_f)$ open at $e_f$, because $f$ is uniformly continuous; hence the inequality holds for all real $e$ with $f\in\mathcal F_e$. Now fix $e$ and consider the measures $\nu^-=\mathbf 1_{\{0<a<1-e\}}D^{-1}\mu$ and $\nu^+$, the image of $\mathbf 1_{\{e<a<1\}}D^{-1}\mu$ under $a\mapsto a-e$, on $U_e=(0,1-e)\times[0,1]^2$. Then $\Lambda_{f,e}(\mu)=\int f\,d\nu^+-\int f\,d\nu^-$, and nonnegativity on $\mathcal C\cap\mathcal F_e$ implies $\nu^+(R)\ge\nu^-(R)$ for every closed box $R$ with rational corners whose $a$-projection is a compact subinterval of $(0,1-e)$ (approximate $\mathbf 1_R$ from above by a decreasing sequence in $\mathcal C\cap\mathcal F_e$ and use dominated convergence). Boxes $I_1\times I_2\times I_3$ with $I_1=(\alpha_1,\alpha_2]$, $[\alpha_1,\alpha_2]\subset(0,1-e)$, and each of $I_2,I_3$ of the form $(\beta_1,\beta_2]$ or $[0,\beta_2]$ with rational endpoints are increasing unions of such closed boxes, every relatively open subset of $U_e$ is a countable disjoint union of such boxes, and both measures are finite and outer regular; hence $\nu^+(A)\ge\nu^-(A)$ for every Borel $A\subset U_e$, which gives $\Lambda_{f,e}(\mu)\ge0$ for every $f\in\mathcal F_e$.
+\end{proof}
+
+\subsection{End of the proof}
+
+Let $\Pi$ and the subsequence be given, and choose by Lemma~\ref{lem:limitopt} a further subsequence along which $(\pi_n,\mu_n)\to(\Pi,\mu)$ jointly in distribution. Almost surely $\mu$ has uniform $(a,w)$ and $(b,w)$ marginals, $\Pi$ is its image, and the conclusion of Lemma~\ref{lem:limit} holds. Fix such a realization and write $\mu=da\,dw\,K_{a,w}(db)$.
+
+\emph{Inequality~\eqref{eq:shift}.} For fixed $e$, $\nu^+\ge\nu^-$ on $U_e$ means
+\[
+ da\,dw\,\frac{K_{a+e,w}(db)}{2+b-a-e}\ \ge\ da\,dw\,\frac{K_{a,w}(db)}{2+b-a}\qquad\text{on }U_e .
+\]
+Testing with $\mathbf 1_R(a,w)g_j(b)$ for rational rectangles $R$ and a countable family $\{g_j\}$ dense in the nonnegative continuous functions on $[0,1]$ in the uniform norm shows that for almost every $(a,w)\in(0,1-e)\times[0,1]$, $K_{a+e,w}(db)/(2+b-a-e)\ge K_{a,w}(db)/(2+b-a)$ as measures. The set of $(a,e,w)$ where this fails is measurable, because $K$ is a measurable kernel and the inequality is tested on the countable family $\{g_j\}$, and each of its $e$-sections is null; by Fubini's theorem it is null. Writing $s=a+e$ gives~\eqref{eq:shift} for almost every $(a,s,w)$ with $a<s$, and hence, by Fubini again, for almost every $w$ and almost every $a<s$.
+
+\emph{Density.} The $(b,w)$ marginal of $\mu$ is uniform, so for almost every $w$, $\int_0^1K_{s,w}(db)\,ds=db$. Fix such a $w$ for which~\eqref{eq:shift} holds for almost every $a<s$, and fix $a\in(0,1)$ such that~\eqref{eq:shift} holds for almost every $s\in(a,1)$. Integrating~\eqref{eq:shift} over $s\in(a,1)$,
+\[
+ db\ \ge\ \int_a^1K_{s,w}(db)\,ds\ \ge\ \int_a^1\frac{2+b-s}{2+b-a}\,ds\;K_{a,w}(db)
+ =\Big((1-a)-\frac{(1-a)^2}{2(2+b-a)}\Big)K_{a,w}(db).
+\]
+Since $2+b-a\ge1$, the factor is at least $(1-a)/2>0$, so $K_{a,w}\le\frac2{1-a}\,db$. Hence $K_{a,w}$ has a density for almost every $(a,w)$ and $\mu$ has a density $\varrho$; the image $\Pi$ is then described by $\varrho$ on the population-optimal set, and we use the same letter. In terms of densities,~\eqref{eq:shift} is the first monotonicity in (b).
+
+For the second, reflect the picture by $x\mapsto(3-x_1,x_2)$. The reflected problem is the same problem with the roles of the squares exchanged, the new horizontal coordinates being $a'=1-b$ and $b'=1-a$; the horizontal length $2+b'-a'=2+b-a$ and the crossing line $x_1=\frac32$ are unchanged. The first monotonicity for the reflected problem, applied to the reflected limit, is the second monotonicity in (b). (Equivalently, one can run Lemma~\ref{lem:limit} with shifts in $b$, using the monotonicity of $\bar q_{n,k}/D_1$ in $b_1$.)
+
+\emph{The bound~\eqref{eq:tv}.} Fix $w$ as above. For $a<s$, since $b\ge0$,
+\[
+ K_{s,w}\ge\Big(1-\frac{s-a}{2+b-a}\Big)K_{a,w}\ge(1-\eta)K_{a,w},\qquad \eta=\frac{s-a}{2-a}.
+\]
+Then $K_{s,w}=(1-\eta)K_{a,w}+\eta R$ for a probability measure $R$, so $K_{s,w}-K_{a,w}=\eta(R-K_{a,w})$ and $\dtv(K_{a,w},K_{s,w})\le\eta$. The uniform measure on $[0,1]$ equals $\int_0^1K_{s,w}\,ds$, so by convexity of the total variation norm $\dtv(K_{a,w},db)\le\int_0^1\dtv(K_{a,w},K_{s,w})\,ds$. Since both measures in~\eqref{eq:tv} have uniform $a$-marginal, their total variation distance is $\int_0^1\dtv(K_{a,w},db)\,da$. Therefore
+\begin{align*}
+ \dtv(\varrho\,da\,db,\ da\,db)&\le\int_0^1\!\!\int_0^1\dtv(K_{a,w},K_{s,w})\,ds\,da
+ \le2\int_0^1\!\!\int_a^1\frac{s-a}{2-a}\,ds\,da\\
+ &=\int_0^1\frac{(1-a)^2}{2-a}\,da=\log2-\frac12,
+\end{align*}
+the last integral being $\int_1^2(t-2+t^{-1})\,dt$ with $t=2-a$.
+
+\emph{Maps.} If $T$ is a Borel map, $\Pi(\operatorname{graph}T)=\int K_{a,w}(\{b:(2+b,w)=T(a,w)\})\,da\,dw=0$, because each set in the integrand has at most one point and $K_{a,w}$ has a density. The translation and the reflection are induced by maps, so they are not values of $\Pi$; a deterministic limit of $\pi_n$ in distribution would be such a value. \qed
+
+\begin{remark}\label{rem:example}
+Both signs of horizontal dependence are compatible with Theorem~\ref{thm:main}(b). The density $\varrho=1+\epsilon(2a-1)(2b-1)$ has uniform marginals, and
+\[
+ D\partial_a\varrho+\varrho=1+\epsilon(2b-1)(3+2b),\qquad D\partial_b\varrho-\varrho=-1+\epsilon(2a-1)(5-2a).
+\]
+Since $(2b-1)(3+2b)$ ranges over $[-3,5]$ and $(2a-1)(5-2a)$ over $[-5,3]$ on $[0,1]$, $\varrho/D$ is nondecreasing in $a$ and nonincreasing in $b$ exactly when $-\frac15\le\epsilon\le\frac13$. The independent coupling $\epsilon=0$ is allowed. The bound~\eqref{eq:tv} is not sharp. Since $(K_{a,w}-K_{s,w})_+\le\frac{s-a}{2+b-a}K_{a,w}$, the argument above gives $\dtv\le\iint\frac{(1-a)^2}{2+b-a}\varrho\,da\,db$. The integrand has nonnegative mixed derivative $\frac{2(1-a)(1+b)}{(2+b-a)^3}$, so the comonotone coupling maximizes this integral, and the integral is at most $\int_0^1\frac{(1-a)^2}{2}\,da=\frac16$.
+\end{remark}
+
+\begin{remark}\label{rem:num1}
+The identities of this section and of Corollary~\ref{cor:gap}(a) (the value $\log2-\frac12=0.1931471806$ by exact integration and by nested quadrature, the integral of the multiplier, the closed form in $S$ at $S=1.05,1.1,1.5,2,3,10,20,100$ with agreement to $10^{-13}$, its expansion $x/3-x^2/4+O(x^3)$ in $x=1/(S-1)$, the value $\frac9{16}$ and the mass $0.36935$, the range of $\epsilon$ in Remark~\ref{rem:example} and the distance $\frac1{24}$ at $\epsilon=\frac13$, the convexity constant $\min H_D''=9\cdot10^{-3/2}$ and the tangent lines used in Section~\ref{sec:cost}) are checked by \texttt{code/constants.py}, with output in \texttt{data/constants.txt}.
+\end{remark}
+
+\begin{remark}\label{rem:num2}
+The program \texttt{code/sim\_copula.py} solves exact assignments (gap $2$, $n=1000$, $60$ independent samples, $60{,}000$ edges) and bins $(a,b)$ in $4\times4$ cells. All $12$ differences of the binned $\varrho/D$ along $a$ are positive (from $0.043$ to $0.107$) and all $12$ along $b$ are negative (from $-0.103$ to $-0.038$), with a binomial standard error of about $0.016$ per cell for $\varrho$. This check is weak, since it already holds for the independent coupling, for which $\varrho/D=1/D$. More informative are the observed distances from independence: $\Pb(|b-a|>\frac14)=0.553$ against $\frac9{16}=0.5625$ for independence and the guaranteed $0.369$, a binned total variation distance from independence of $0.014$ against the bound $0.193$, and Spearman's rank correlation $+0.030$ between $a$ and $b$. The rank correlation is $+0.031$, $+0.031$, $+0.028$ and $+0.032$ for $n=100$, $400$, $1000$ and $2000$. Output in \texttt{data/sim\_copula.txt}.
+\end{remark}
+
+\section{Proof of Corollary~\texorpdfstring{\ref{cor:gap}}{1.2}}\label{sec:gap}
+
+\emph{(a)} With the target square $[S,S+1]\times[0,1]$, $D=S+b-a\in[S-1,S+1]$, and the crossing line is $x_1=\frac{S+1}2$, which lies between the squares; the Jacobian in~\eqref{eq:jac} is again $D$. The denominator in~\eqref{eq:H} lies in $[2(S-1),\,(S+1)+\sqrt{(S+1)^2+1}]$, which only changes constants in Lemma~\ref{lem:sorted}. Lemmas~\ref{lem:shorten}--\ref{lem:limit} hold verbatim with $D=S+b-a$. In the density step the factor becomes $(1-a)-(1-a)^2/(2(S+b-a))$, which is at least $(1-a)/2$ because $S+b-a\ge S-a>1-a$. In the bound,~\eqref{eq:shift} gives $K_{s,w}\ge(1-\frac{s-a}{S-a})K_{a,w}$, and
+\[
+ 2\int_0^1\!\!\int_a^1\frac{s-a}{S-a}\,ds\,da=\int_0^1\frac{(1-a)^2}{S-a}\,da=\int_{S-1}^S\Big(t-2(S-1)+\frac{(S-1)^2}t\Big)dt,
+\]
+which is the stated closed form. Its expansion in $x=1/(S-1)$ is $x/3-x^2/4+O(x^3)$, so it equals $1/(3S)+O(S^{-2})$.
+
+\emph{(b)} Let $S_n\to\infty$; we may assume $S_n\ge2$. The denominators in~\eqref{eq:H} lie in $[2(S_n-1),\,2S_n+3]$, whose ratio is bounded, so Lemma~\ref{lem:sorted} becomes $\ip{d^2}\le\frac{2S_n+3}{2(S_n-1)}\max_i|u_{(i)}-v_{(i)}|^2\to0$ in probability, and Lemma~\ref{lem:limitopt} holds with the crossing line $x_1=\frac{S_n+1}2$ and $b$ measured from $S_n$. Lemma~\ref{lem:density} holds for each $n$ with $D=S_n+b-a$. In Lemma~\ref{lem:limit} use
+\[
+ \psi^{(n)}_{f,e}=\frac{S_n}{S_n+b-a}\big(f(a-e,b,w)-f(a,b,w)\big).
+\]
+Step~1 is unchanged (a positive constant factor does not matter), and $\psi^{(n)}_{f,e}\to\psi^\infty_{f,e}=f(a-e,b,w)-f(a,b,w)$ uniformly on $[0,1]^3$, since $|S_n/(S_n+b-a)-1|\le1/(S_n-1)$. In Step~2 we replace $\psi^{(n)}_{f,e}$ by $\psi^\infty_{f,e}$ at a cost of at most $\|\psi^{(n)}_{f,e}-\psi^\infty_{f,e}\|_\infty\|g\|_\infty\to0$, and Steps~2--4 then give, for every limit $\mu$ in distribution along a subsequence, almost surely $\int\psi^\infty_{f,e}\,d\mu\ge0$ for all $e$ and $f\in\mathcal F_e$, and as in Section~3, $K_{s,w}\ge K_{a,w}$ for almost every $w$ and almost every $a<s$. Two probability measures ordered in this way are equal. So for almost every $w$, $K_{a,w}=K_{s,w}$ for almost every $(a,s)$; integrating in $s$ and using $\int_0^1K_{s,w}\,ds=db$ gives $K_{a,w}=db$ for almost every $a$. Thus every subsequential limit in distribution of $\mu_n$ is the deterministic measure $da\,db\,dw$, and every subsequential limit of the plans is the law of $((A,W),(B,W))$. Since the space of probability measures on the compact space of plans is compact, $\mu_n$ and the plans converge in distribution to these deterministic limits, which is convergence in probability. No relation between the growth of $S_n$ and $n$ is needed. \qed
+
+\begin{remark}\label{rem:num3}
+At $S=20$, $n=1000$ and $20$ samples, \texttt{code/sim\_copula.py} gives Spearman's correlation $+0.011$ and $\Pb(|b-a|>\frac14)=0.559$, against $0$ and $0.5625$ for independence; Corollary~\ref{cor:gap}(a) bounds the distance of any limit from independence by $0.0169$ at $S=20$. At $S=1.05$ it gives $+0.098$ and $0.530$, a larger departure from independence, in line with the larger bound $0.4576$.
+\end{remark}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:cost}}{1.3}}\label{sec:cost}
+
+We use Donsker's theorem for the uniform empirical process~\cite[Theorem~14.3]{Bil99}: $\alpha_U$ and $\alpha_V$ are independent and each converges in distribution in $D[0,1]$ to a Brownian bridge. Since the limit has continuous paths, by the Skorokhod representation theorem~\cite[Theorem~6.7]{Bil99} and the fact that Skorokhod convergence to a continuous function is uniform~\cite[Section~12]{Bil99}, we may realize the convergence uniformly almost surely. Consequently $G_n$ converges in law, in the uniform norm, to $\sqrt2B$, $\|\alpha_U\|_\infty$, $\|\alpha_V\|_\infty$ and $\|G_n\|_\infty$ are $O_p(1)$, and the processes are asymptotically equicontinuous: for every $\varepsilon>0$, $\lim_{\delta\to0}\limsup_n\Pb(\omega(\alpha_U,\delta)>\varepsilon)=0$, where $\omega(x,\delta)=\sup_{|s-t|\le\delta}|x(s)-x(t)|$, and the same for $\alpha_V$ and $G_n$.
+
+\subsection{The function \texorpdfstring{$h$}{h}}
+
+Let $m_n=\lceil n^{1/8}\rceil$ and let $h$ be the piecewise-linear interpolation of $G_n/2$ at the points $j/m_n$, $0\le j\le m_n$. Since $F_U(0)=F_V(0)=0$ and $F_U(1)=F_V(1)=1$, $h(0)=h(1)=0$. Put $M=\|h\|_\infty\le\frac12\|G_n\|_\infty=O_p(1)$ and $L=\Lip(h)\le m_n\|G_n\|_\infty=O_p(n^{1/8})$. On each grid interval $h$ is a convex combination of two values of $G_n/2$ at distance at most $1/m_n$, so $\|h-G_n/2\|_\infty\le\frac12\omega(G_n,1/m_n)\to0$ in probability. For a probability distribution function $F$ on $[0,1]$, integration by parts gives, since $h(0)=h(1)=0$,
+\begin{equation}\label{eq:intdF}
+ \Big|\int h^2\,dF-\int_0^1h^2\,dt\Big|=\Big|\int_0^1(F(t)-t)\,2h(t)h'(t)\,dt\Big|\le2ML\,\|F-\mathrm{id}\|_\infty .
+\end{equation}
+
+\begin{lemma}\label{lem:Dh2}
+Let $\tau_n$ be permutations (possibly random) with $n\ip{d^2}_{\tau_n}=O_p(1)$. Then
+\begin{equation}\label{eq:Dh2}
+ \ip{D\,h(u)^2}_{\tau_n}=2\int_0^1h^2\,dt+o_p(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $D=2+b-a$. The term $\ip{a\,h(u)^2}=\frac1n\sum_ia_ih(u_i)^2$ is a sum over sources and does not depend on $\tau_n$. Replacing $h(u)^2$ by $h(v)^2$ in $\ip{b\,h(u)^2}$ costs at most $2ML\ip{|d|}\le2ML\ip{d^2}^{1/2}=O_p(n^{1/8-1/2})$, and $\ip{b\,h(v)^2}=\frac1n\sum_jb_jh(v_j)^2$ does not depend on $\tau_n$. The function $h$ depends only on the heights, and conditionally on all heights the marks $a_i$ and $b_j$ are independent uniform variables. So $\frac1n\sum_i(a_i-\frac12)h(u_i)^2$ has conditional mean zero and conditional variance at most $M^4/(12n)$, and is $O_p(n^{-1/2})$; the same holds for the targets. Hence
+\[
+ \ip{Dh(u)^2}=2\int h^2\,dF_U+\frac12\int h^2\,dF_V-\frac12\int h^2\,dF_U+o_p(1),
+\]
+and~\eqref{eq:intdF} with $\|F_U-\mathrm{id}\|_\infty,\|F_V-\mathrm{id}\|_\infty=O_p(n^{-1/2})$ and $ML=O_p(n^{1/8})$ gives~\eqref{eq:Dh2}.
+\end{proof}
+
+\subsection{Lower bound}
+
+\begin{proposition}\label{prop:lower}
+There is a constant $c>0$ such that for the optimal permutation
+\begin{equation}\label{eq:lower}
+ n\ip{H_D(d)}\ \ge\ \frac14\int_0^1G_n^2\,dt+c\,\ip{(\sqrt n\,d-Dh(u))^2}+o_p(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Crossing identity.} Let $\Psi(x)=\int_0^xh$. For every permutation $\tau$,
+\[
+ \sum_i\int_{u_i}^{v_{\tau(i)}}h(t)\,dt=\sum_j\Psi(v_j)-\sum_i\Psi(u_i)=n\int\Psi\,d(F_V-F_U)=n\int_0^1h\,(F_U-F_V)\,dt,
+\]
+by integration by parts and $F_U(1)=F_V(1)$. Hence, exactly,
+\begin{equation}\label{eq:crossing}
+ \sqrt n\,\Big\langle\int_u^vh(t)\,dt\Big\rangle=\int_0^1hG_n\,dt .
+\end{equation}
+Since $|\int_u^vh-d\,h(u)|\le Ld^2/2$, for the optimal permutation $\ip{\sqrt n\,d\,h(u)}=\int hG_n+O(\sqrt nL\ip{d^2})=\int hG_n+O_p(n^{-3/8})$ by Lemma~\ref{lem:sorted}.
+
+\emph{Tangent lines.} The function $H_D$ is convex with $H_D'(d)=d/\sqrt{D^2+d^2}$. For $|p|<1$ its tangent of slope $p$ touches at $d_0=Dp/\sqrt{1-p^2}$ and has intercept $H_D(d_0)-pd_0=D(\sqrt{1-p^2}-1)$. On $D\in[1,3]$, $|d|\le1$ we have $H_D''(d)=D^2/(D^2+d^2)^{3/2}\ge9\cdot10^{-3/2}>\frac14$, the minimum being at $D=3$, $|d|=1$. Hence, if $|d_0|\le1$,
+\[
+ H_D(d)\ge D(\sqrt{1-p^2}-1)+pd+\tfrac18(d-d_0)^2\qquad(|d|\le1).
+\]
+Apply this to each edge with $p=h(u)/\sqrt n$. Since $|p|\le M/\sqrt n$, with high probability $|d_0|\le1$ for all edges, and uniformly over edges
+\[
+ nD(\sqrt{1-p^2}-1)=-\tfrac12Dh(u)^2+O(M^4/n),\qquad \sqrt n\,d_0=Dh(u)+O(M^3/n).
+\]
+Multiplying by $n$ and averaging, using $(x-y)^2\ge\frac12x^2-y^2$,
+\[
+ n\ip{H_D(d)}\ge-\tfrac12\ip{Dh(u)^2}+\ip{\sqrt n\,d\,h(u)}+\tfrac1{16}\ip{(\sqrt n\,d-Dh(u))^2}-O_p(n^{-1}).
+\]
+By Lemma~\ref{lem:Dh2} (applicable by Lemma~\ref{lem:sorted}) and the crossing identity, the first two terms are $\int hG_n-\int h^2+o_p(1)$, and
+\[
+ \int_0^1hG_n-\int_0^1h^2=\frac14\int_0^1G_n^2-\int_0^1\Big(h-\frac{G_n}2\Big)^2=\frac14\int_0^1G_n^2+o_p(1).
+\]
+This is~\eqref{eq:lower} with $c=\frac1{16}$.
+\end{proof}
+
+\subsection{Matching in adjusted ranks}
+
+We now construct permutations attaining the lower bound. Let $u_{(i)}$ be the ordered source heights, $a_{(i)}$ the horizontal coordinate (the \emph{mark}) of the source with height $u_{(i)}$, and $r_i=i/n$ its rank; similarly $v_{(j)}$, $b_{(j)}$ and $r_j=j/n$ on the target side. Conditionally on all $2n$ heights, the $2n$ marks are independent and uniform, and $h$ is fixed. Define the adjusted rank
+\[
+ z(r,x)=r-\Big(x-\frac12\Big)\frac{h(r)}{\sqrt n}
+\]
+of a point of rank $r$ and mark $x$; each point is given the adjusted rank computed from its own side's rank and mark. We work on the event $\{M\le C,\ L\le Cn^{1/8}\}$, whose probability is close to one for $C$ large, and take $n$ so large that $Cn^{1/8}<\sqrt n$; the construction below only needs $L<\sqrt n$, and on the complementary event, whose probability tends to zero, $\tau_n$ may be defined arbitrarily.
+
+For fixed $x\in[0,1]$, $r\mapsto z(r,x)$ is continuous with derivative in $[1-\frac{L}{2\sqrt n},1+\frac{L}{2\sqrt n}]$ almost everywhere, and $z(0,x)=0$, $z(1,x)=1$ because $h(0)=h(1)=0$; this is where the boundary values of $h$ are used. So it is an increasing bijection of $[0,1]$, and its inverse $\zeta(\cdot,x)$ satisfies $\zeta(t,x)=t+(x-\frac12)h(\zeta(t,x))/\sqrt n$, hence, using $|\zeta(t,x)-t|\le M/(2\sqrt n)$ and the Lipschitz bound,
+\begin{equation}\label{eq:zeta}
+ \zeta(t,x)=t+\Big(x-\frac12\Big)\frac{h(t)}{\sqrt n}+\epsilon(t,x),\qquad|\epsilon(t,x)|\le\frac{LM}{4n}.
+\end{equation}
+Moreover, for $t<t'$, $\zeta(t',x)-\zeta(t,x)\in\big[(t'-t)(1+\frac L{2\sqrt n})^{-1},(t'-t)(1-\frac L{2\sqrt n})^{-1}\big]$.
+
+Let $Q=Q_n=\max(1,\operatorname{round}(n^{2/3}))$, $t_q=\lfloor qn/Q\rfloor/n$ for $0\le q\le Q$, $T_q=(t_{q-1},t_q]$ and $\ell_q=t_q-t_{q-1}$, so $n\ell_q\in[n/Q-1,n/Q+1]$. Sort each side by adjusted rank (ties have probability zero) and call the points in sorted positions $nt_{q-1}+1,\dots,nt_q$ the $q$-th block of that side. Both sides have blocks of the same sizes $n\ell_q$, of order $n^{1/3}$.
+
+\begin{lemma}\label{lem:blocks}
+On each side:
+\begin{enumerate}
+\item[(i)] If $z_{[j]}$ is the $j$-th smallest adjusted rank, then $\max_j|z_{[j]}-j/n|=o_p(n^{-2/3})$.
+\item[(ii)] Let $\Phi_q$ be the empirical distribution function of the marks in the $q$-th block. Then the maximum over $q$ of $\sup_{y\in[0,1]}|\Phi_q(y)-y|$ tends to zero in probability.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We treat the source side; the target side is the same. Bernstein's inequality~\cite[Section~2.7, inequality~(2.10)]{BLM13}, applied to the centered indicators and to their negatives, shows that for a sum $N$ of independent indicators with variance sum at most $V$, $\Pb(|N-\E N|\ge4(\sqrt{V\log n}+\log n))\le2n^{-3}$: if $V\ge\lambda/3$ the exponent $\lambda^2/(2(V+\lambda/3))$ is at least $\lambda^2/(4V)\ge4\log n$, and otherwise it is at least $3\lambda/4\ge3\log n$, where $\lambda=4(\sqrt{V\log n}+\log n)$. All probabilities below are conditional on the heights.
+
+(i) Let $N(t)=\#\{i:z(r_i,a_{(i)})\le t\}$. Then
+\[
+ \E N(t)=\sum_i\int_0^1\mathbf 1\{z(r_i,x)\le t\}\,dx=\int_0^1\lfloor n\zeta(t,x)\rfloor\,dx=nt+O(1+LM)
+\]
+by~\eqref{eq:zeta} and $\int_0^1(x-\frac12)\,dx=0$. Since $z(r,x)\in[r-\frac M{2\sqrt n},r+\frac M{2\sqrt n}]$, the indicator of index $i$ is random only if $|r_i-t|\le M/(2\sqrt n)$, which leaves at most $M\sqrt n+1$ indices; so $\Var N(t)\le M\sqrt n+1$. Bernstein's inequality and a union bound over $t\in\{0,\frac1n,\dots,1\}$ give, with probability at least $1-4n^{-2}$,
+\[
+ \max_{t\in\frac1n\mathbb Z\cap[0,1]}|N(t)-nt|\le C'\big(1+LM+n^{1/4}\sqrt{\log n}+\log n\big).
+\]
+Since $N$ is nondecreasing and $nt$ changes by one between grid points, $\Delta_n=\sup_t|N(t)-nt|=O_p(n^{1/4}\sqrt{\log n})=o_p(n^{1/3})$. If $\Delta_n\le E$, then $N(z_{[j]})\ge j$ gives $z_{[j]}\ge(j-E)/n$, and $N(t)<j$ for $t<z_{[j]}$ gives $z_{[j]}\le(j+E)/n$. So $\max_j|z_{[j]}-j/n|\le\Delta_n/n=o_p(n^{-2/3})$.
+
+(ii) Fix an integer $J$ and $y\in\{0,\frac1J,\dots,1\}$, and let $N_q(y)=\#\{i:z(r_i,a_{(i)})\in T_q,\ a_{(i)}\le y\}$. By the same computation,
+\[
+ \E N_q(y)=\int_0^y\big(\lfloor n\zeta(t_q,x)\rfloor-\lfloor n\zeta(t_{q-1},x)\rfloor\big)\,dx
+ =n\ell_q\,y\,\Big(1+O\Big(\frac L{\sqrt n}\Big)\Big)+O(1),
+\]
+using the bounds on $\zeta(t_q,x)-\zeta(t_{q-1},x)$. We comment on the scales involved. A block has length $\ell_q\approx n^{-2/3}$ in adjusted rank, which is much smaller than the shift $|x-\frac12|\,|h|/\sqrt n\approx n^{-1/2}$ between adjusted and original ranks, so the points of a block come from original ranks that depend on their marks, spread over a window of width of order $n^{-1/2}$. This does not bias the marks: for each fixed mark $x$ the set of original ranks sent into $T_q$ is an interval of length $\ell_q(1+O(L/\sqrt n))$, only shifted by about $(x-\frac12)h(t_q)/\sqrt n$, and the original ranks are equally spaced, so to first order the number of points of mark in $dx$ landing in $T_q$ is $n\ell_q\,dx$ for every $x$. The error $n\ell_q L/\sqrt n=O(n^{1/3+1/8-1/2})$ tends to zero. The conditional variance of $N_q(y)$ is at most its mean, $O(n^{1/3})$, so Bernstein's inequality and a union bound over the $Q(J+1)$ pairs $(q,y)$ give $\max_{q,y}|N_q(y)-n\ell_qy|=O_p(n^{1/6}\sqrt{\log n})$. The points with adjusted rank in $T_q$ occupy the sorted positions $N(t_{q-1})+1,\dots,N(t_q)$, which differ from the $q$-th block in at most $2\Delta_n=o_p(n^{1/3})$ positions. Dividing by the block size $n\ell_q\ge n^{1/3}/2$ gives $\max_q\max_y|\Phi_q(y)-y|\to0$ in probability over the grid; since distribution functions are monotone, $\sup_y|\Phi_q(y)-y|\le\max_{\text{grid}}|\Phi_q(y)-y|+1/J$, and $J$ is arbitrary.
+\end{proof}
+
+\begin{lemma}\label{lem:expansion}
+Let $\tau_n$ be any permutation that matches the $q$-th source block onto the $q$-th target block for every $q$. Then, uniformly over the edges of $\tau_n$,
+\begin{equation}\label{eq:expansion}
+ \sqrt n\,(v-u)=D\,h(u)+o_p(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let a source of rank $r$, mark $a$ and adjusted rank $z$ be matched with a target of rank $r'$, mark $b$ and adjusted rank $z'$ in block $q$. By Lemma~\ref{lem:blocks}(i), $z,z'\in[t_{q-1}-\Delta_n/n,t_q+\Delta_n/n]$, so $|z-z'|\le\ell_q+2\Delta_n/n=O_p(n^{-2/3})$. Since $|r-z|,|r'-z'|\le M/(2\sqrt n)$, $|r-r'|=O_p(n^{-1/2})$, and
+\[
+ \sqrt n(r'-r)=\sqrt n(z'-z)+\Big(b-\frac12\Big)h(r')-\Big(a-\frac12\Big)h(r)=(b-a)h(r)+o_p(1),
+\]
+because $\sqrt n|z'-z|=O_p(n^{-1/6})$ and $|h(r')-h(r)|\le L|r'-r|=O_p(n^{-3/8})$. By~\eqref{eq:sorted}, $\sqrt n(u-r)=-\alpha_U(u)$ and $|u-r|\le\|\alpha_U\|_\infty/\sqrt n$, so by asymptotic equicontinuity $\sqrt n(u-r)=-\alpha_U(r)+o_p(1)$ uniformly; likewise $\sqrt n(v-r')=-\alpha_V(r')+o_p(1)=-\alpha_V(r)+o_p(1)$. Adding,
+\[
+ \sqrt n(v-u)=(b-a)h(r)+G_n(r)+o_p(1)=(2+b-a)h(r)+o_p(1)=Dh(u)+o_p(1),
+\]
+using $\|G_n-2h\|_\infty=o_p(1)$ and $|h(r)-h(u)|\le L|u-r|=O_p(n^{-3/8})$.
+\end{proof}
+
+\subsection{End of the proof}
+
+\emph{The expansion~\eqref{eq:cost}.} Let $\tau_n$ be as in Lemma~\ref{lem:expansion}. By~\eqref{eq:expansion}, $\max|\sqrt n\,d|=O_p(1)$ along $\tau_n$, so Lemma~\ref{lem:Dh2} applies to $\tau_n$. Since $|H_D(d)-d^2/(2D)|\le d^4$ for $D\ge1$, \eqref{eq:expansion} gives, uniformly over the edges, $nH_D(d)=(\sqrt n\,d)^2/(2D)+O_p(n^{-1})=\frac12Dh(u)^2+o_p(1)$, hence
+\[
+ n\ip{H_D(d)}_{\tau_n}=\tfrac12\ip{Dh(u)^2}_{\tau_n}+o_p(1)=\int_0^1h^2+o_p(1)=\tfrac14\int_0^1G_n^2+o_p(1).
+\]
+For the optimal permutation $n\ip{H_D(d)}\le n\ip{H_D(d)}_{\tau_n}$, and Proposition~\ref{prop:lower} gives
+\[
+ \tfrac14\int G_n^2+c\ip{(\sqrt n\,d-Dh(u))^2}+o_p(1)\le n(C_n-\bar D_n)\le\tfrac14\int G_n^2+o_p(1).
+\]
+This gives the first statement in~\eqref{eq:cost} and $\ip{(\sqrt n\,d-Dh(u))^2}\to0$; since $\ip{D^2(h(u)-G_n(u)/2)^2}\le9\|h-G_n/2\|_\infty^2\to0$, the second statement follows. As $G_n\to\sqrt2B$ in law in the uniform norm, $\frac14\int G_n^2\to\frac12\int B^2$ in law.
+
+\emph{The expectation.} By~\eqref{eq:split}, Lemma~\ref{lem:sorted} and~\eqref{eq:sorted}, $0\le n(C_n-\bar D_n)\le\frac12(\|\alpha_U\|_\infty+\|\alpha_V\|_\infty)^2$, and the Dvoretzky--Kiefer--Wolfowitz bound shows that the fourth moments of $\|\alpha_U\|_\infty$ and $\|\alpha_V\|_\infty$ are bounded uniformly in $n$. So $n(C_n-\bar D_n)$ is uniformly integrable and its mean tends to $\E\frac12\int_0^1B^2=\frac12\int_0^1t(1-t)\,dt=\frac1{12}$. Since $\E\bar D_n=2$, $\E C_n=2+\frac1{12n}+o(\frac1n)$.
+
+\emph{Prescribing the limit.} Let $\pi$ be a population-optimal plan, viewed as the law of $(a,b,w)$ with uniform $(a,w)$ and $(b,w)$ marginals. Independently of the sample, for each $q$ draw $n\ell_q$ independent triples $(a^*,b^*,w^*)$ from $\pi$ conditioned on $w^*\in T_q$, independently over $q$. Since $w$ is independent of $a$ and of $b$ under $\pi$, the $a^*$ and the $b^*$ drawn for block $q$ are uniform. In block $q$, assign the source marks to the $a^*$ in increasing order, and the target marks to the $b^*$ in increasing order; the source and the target assigned to the same synthetic triple form an edge of $\tau_n$. This is a permutation matching block $q$ to block $q$, so the first part of the proof gives $n\ip{H_D(d)}_{\tau_n}=n(C_n-\bar D_n)+o_p(1)$, that is, mean length $C_n+o_p(1/n)$.
+
+For two samples of size $m$ with empirical distribution functions $\Phi,\Phi^*$, the $i$-th order statistics differ by at most $\|\Phi-\mathrm{id}\|_\infty+\|\Phi^*-\mathrm{id}\|_\infty$. By Lemma~\ref{lem:blocks}(ii) for the data, and by the Dvoretzky--Kiefer--Wolfowitz inequality with a union bound over the $Q=O(n^{2/3})$ blocks of size at least $n^{1/3}/2$ for the synthetic marks, the largest difference $|a-a^*|$ or $|b-b^*|$ over all edges tends to zero in probability. Source and target heights in block $q$ are within $\|\alpha_U\|_\infty/\sqrt n+M/(2\sqrt n)+\ell_q+\Delta_n/n=O_p(n^{-1/2})$ of $T_q\ni w^*$, uniformly. Hence the empirical plan of $\tau_n$ and the empirical measure $\nu_n$ of the $n$ points $((a^*,w^*),(2+b^*,w^*))$ can be coupled edge by edge with maximal distance $o_p(1)$, and $\int\varphi\,d\pi_{\tau_n}-\int\varphi\,d\nu_n\to0$ in probability for every Lipschitz $\varphi$. For bounded $\varphi$, $\E\int\varphi\,d\nu_n=\sum_q\ell_q\E_\pi[\varphi\mid w\in T_q]=\int\varphi\,d\pi$, because the $w$-marginal of $\pi$ is uniform, and $\Var\int\varphi\,d\nu_n\le\|\varphi\|_\infty^2/n$. A countable family of Lipschitz functions determines weak convergence on the compact space of plans, so $\pi_{\tau_n}\to\pi$ weakly in probability. \qed
+
+\begin{remark}\label{rem:num4}
+The program \texttt{code/sim\_cost.py} solves exact assignments at gap $2$ and computes $X=n(C_n-\bar D_n)$, $Y=\frac14\int G_n^2$ (exactly, from the pooled order statistics) and the displacement error $\ip{(\sqrt n\,d-\frac12DG_n(u))^2}$. The mean of $|X-Y|$ is $0.0049$, $0.0028$, $0.0017$, $0.0012$ and $0.0009$ for $n=100$, $400$, $1000$, $2000$ and $4000$ ($400$, $100$, $30$, $20$ and $4$ samples), and the mean displacement error is $0.053$, $0.026$, $0.019$, $0.013$ and $0.007$; the sample means of $X$ and $Y$ agree to within $0.0011$ at every $n$. Both errors decrease with $n$, as~\eqref{eq:cost} predicts. The means of $X$ themselves fluctuate around $\frac1{12}$ with the sampling error of $\frac14\int G_n^2$, whose mean is exactly $\frac1{12}$ for every $n$. Output in \texttt{data/sim\_cost.txt} and, per sample, \texttt{data/sim\_cost\_samples.csv}.
+\end{remark}
+
+\section*{Open problems}
+
+The questions below are open. For each we say where the arguments above stop.
+
+\emph{1. Convergence.} Lyu~\cite{Lyu26} announces that $\pi_n$ converges in probability to a deterministic plan for the gap $2$. Our arguments do not give this. The shortening argument of Lemmas~\ref{lem:density} and~\ref{lem:limit} yields one-sided inequalities, which hold for a convex set of kernels containing, for example, all $\varrho$ of Remark~\ref{rem:example} with $-\frac15\le\epsilon\le\frac13$. The exchangeability step turns them into almost sure statements about a random limit without any concentration. Only when the gap grows does the one-sided inequality degenerate into an equality (Corollary~\ref{cor:gap}(b)).
+
+\emph{2. Which coupling is selected?} If the result of~\cite{Lyu26} holds, the question is to describe $\kappa_\infty$ explicitly; by Theorem~\ref{thm:main} it has a density with the monotonicity of (b). The simulations of Remark~\ref{rem:num2} show a coupling close to independence with a small positive tilt (Spearman's correlation about $0.03$, stable for $n$ from $100$ to $2000$). In the family $\varrho_\gamma=\alpha(a)\beta(b)D^\gamma$ with uniform marginals, whose members with $0\le\gamma\le3$ satisfy Theorem~\ref{thm:main}(b) (checked numerically; it fails for $\gamma\gtrsim3.1$), a chi-square discrepancy on a $5\times5$ grid over $60{,}000$ simulated edges at $n=1000$ is smallest for $\gamma$ between $1.25$ and $1.5$ ($32.5$ and $32.9$), against $35.5$ for $\gamma=1$, $52.1$ for $\gamma=\frac12$ and $83.0$ for independence (\texttt{code/fit\_copula.py}, output in \texttt{data/fit\_copula.txt}; the edges are dependent and we claim no significance). The case $\gamma=\frac12$ has the form of the entropic selection on a ray in the plane~\cite[Corollary~1.12]{NZ26} (whose hypotheses do not cover the present marginals), and $\gamma=1$ is the product form $\varrho/D=\alpha(a)\beta(b)$ suggested by the Jacobian in Lemma~\ref{lem:density}. These are observations at moderate $n$, not a conjecture we can support. Theorem~\ref{thm:cost} stops here for a structural reason: by its last statement every population optimum is reached with mean cost $C_n+o_p(1/n)$, so the selection is decided by the cost at order $o(1/n)$, beyond the expansion~\eqref{eq:cost}.
+
+\emph{3. The next term of the cost.} Is $n(C_n-\bar D_n)-\frac14\int G_n^2$ of order $n^{-1/2}$ up to logarithms, and does its leading part depend on the horizontal coupling? A positive answer would be a route to Problem~2. In the proof, the errors come from the interpolation $h$ of $G_n/2$ on a grid of $n^{1/8}$ cells (needed to control $\Lip(h)$ against the displacement scale $n^{-1/2}$), from the blocks of $n^{1/3}$ points in Lemma~\ref{lem:blocks}, and from asymptotic equicontinuity, which gives no rate; a quantitative version would replace these with strong approximations of $\alpha_U,\alpha_V$ and a direct analysis of the horizontal assignment inside each block.
+
+\emph{4. The sharp total variation bound.} What is the largest total variation distance from $da\,db$ of a density $\varrho$ on $[0,1]^2$ with uniform marginals such that $\varrho/(2+b-a)$ is nondecreasing in $a$ and nonincreasing in $b$? The bound $\log2-\frac12$ of~\eqref{eq:tv} discards the variable $b$ in $1-(s-a)/(2+b-a)$ and uses the triangle inequality through all intermediate rows; it ignores the second monotonicity and the column constraints. Keeping the variable $b$ and using the column constraints improves it to $\frac16$ (Remark~\ref{rem:example}), which still ignores the second monotonicity. The extremal problem is a linear program over a cone of doubly monotone kernels, and its value is the best constant obtainable from Theorem~\ref{thm:main}(b) alone; the example of Remark~\ref{rem:example} with $\epsilon=\frac13$ has distance $\frac1{24}$, so the sharp constant lies in $[\frac1{24},\frac16]$.
+
+\emph{5. Other marginals.} Do the exact empirical plans fail to converge to a map for other pairs of absolutely continuous laws in the plane whose optimal plans for the distance cost are not unique? Lemma~\ref{lem:shorten} holds for any configuration, but Lemma~\ref{lem:density} uses that the rays are parallel, so that the coordinates $(a,b,w,\theta)$ with Jacobian $D$ are global, and the step from~\eqref{eq:shift} to a density uses the uniform marginals on each ray. For non-parallel rays one needs the disintegration of the limit along the transport rays and a version of the shortening comparison in ray coordinates; for non-uniform densities the factor $D$ is multiplied by the product of the two densities at the endpoints, which depend on the slope $\theta$ through the heights, so that the monotonicity of $\bar q_{n,k}$ no longer follows pointwise and is expected only as $\theta\to0$, and the integration over $s$ in the density step changes accordingly.
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs cited in Remarks~\ref{rem:num1}--\ref{rem:num4} and in Open problem~2 are in the directory \texttt{code/} distributed with the source of this paper, and their outputs are in \texttt{data/}. They use Python with NumPy, SciPy and SymPy; the exact assignments are computed with the function \texttt{linear\_sum\_assignment} of \texttt{scipy.optimize}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:main} and~\ref{thm:cost}, Corollary~\ref{cor:gap} and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the programs of the remarks. No proof assistant was used. The question is due to del Barrio, Gonz\'alez-Sanz, Loubes and Rodr\'iguez-V\'itores~\cite{dBGLR}, who credit it to Santambrogio~\cite{San15}; the selection results we compare with are taken from~\cite{San15,Kan26,Ley25,NZ26,AG25} and are due to their authors and the works cited there; the limit law of the two-sample Cram\'er--von Mises statistic is due to Rosenblatt~\cite{Ros52} (see also Anderson~\cite{And62}); these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{And62}
+T.~W.~Anderson,
+\emph{On the distribution of the two-sample Cram\'er--von Mises criterion},
+Ann.\ Math.\ Statist.\ \textbf{33} (1962), 1148--1159. \url{https://doi.org/10.1214/aoms/1177704477}
+
+\bibitem{AG25}
+S.~Aryan and P.~Ghosal,
+\emph{Entropic selection principle for Monge's optimal transport},
+preprint, 2025, arXiv:2502.16370v2.
+
+\bibitem{AP03}
+L.~Ambrosio and A.~Pratelli,
+\emph{Existence and stability results in the $L^1$ theory of optimal transportation},
+in: \emph{Optimal Transportation and Applications}, Lecture Notes in Math.\ \textbf{1813}, Springer, Berlin, 2003, 123--160. \url{https://doi.org/10.1007/978-3-540-44857-0_5}
+
+\bibitem{Bil99}
+P.~Billingsley,
+\emph{Convergence of Probability Measures}, second edition,
+Wiley, New York, 1999. \url{https://doi.org/10.1002/9780470316962}
+
+\bibitem{BLM13}
+S.~Boucheron, G.~Lugosi and P.~Massart,
+\emph{Concentration Inequalities: A Nonasymptotic Theory of Independence},
+Oxford University Press, 2013. \url{https://doi.org/10.1093/acprof:oso/9780199535255.001.0001}
+
+\bibitem{dBGLR}
+E.~del Barrio, A.~Gonz\'alez-Sanz, J.-M.~Loubes and D.~Rodr\'iguez-V\'itores,
+\emph{Distributional limit theory for optimal transport},
+preprint, 2025, arXiv:2505.19104v2 (13 July 2026).
+
+\bibitem{DML18}
+S.~Di Marino and J.~Louet,
+\emph{The entropic regularization of the Monge problem on the real line},
+SIAM J.\ Math.\ Anal.\ \textbf{50} (2018), 3451--3477. \url{https://doi.org/10.1137/17M1123523}
+
+\bibitem{Dud02}
+R.~M.~Dudley,
+\emph{Real Analysis and Probability},
+Cambridge University Press, 2002. \url{https://doi.org/10.1017/CBO9780511755347}
+
+\bibitem{DKW56}
+A.~Dvoretzky, J.~Kiefer and J.~Wolfowitz,
+\emph{Asymptotic minimax character of the sample distribution function and of the classical multinomial estimator},
+Ann.\ Math.\ Statist.\ \textbf{27} (1956), 642--669. \url{https://doi.org/10.1214/aoms/1177728174}
+
+\bibitem{Gwo26}
+M.~Gwozdz,
+\emph{Instability of the ray-monotone selector for $W_1$-optimal transport},
+preprint, 2026, arXiv:2604.15474v1.
+
+\bibitem{Jui20}
+N.~Juillet,
+\emph{On a solution to the Monge transport problem on the real line arising from the strictly concave case},
+SIAM J.\ Math.\ Anal.\ \textbf{52} (2020), 4783--4805, \url{https://doi.org/10.1137/19M1277242}; preprint version arXiv:1907.00681v1, cited by its numbering.
+
+\bibitem{Kan26}
+Y.~Kanoria,
+\emph{The generalized excursion coupling as the limit of concave optimal transport},
+preprint, 2026, arXiv:2609.13587v1.
+
+\bibitem{KMZ20}
+M.~Klatt, A.~Munk and Y.~Zemel,
+\emph{Limit laws for empirical optimal solutions in random linear programs},
+Ann.\ Oper.\ Res.\ \textbf{315} (2022), 251--278, \url{https://doi.org/10.1007/s10479-022-04698-0}; preprint version arXiv:2007.13473v1 (2020), cited by its numbering.
+
+\bibitem{Ley25}
+A.~Ley,
+\emph{Entropic selection for optimal transport on the line with distance cost},
+preprint, 2025, arXiv:2512.05282v2.
+
+\bibitem{Lyu26}
+W.~Lyu,
+\emph{Deterministic selection in empirical Wasserstein-one matching},
+preprint, Preprints.org, 2026, \url{https://doi.org/10.20944/preprints202610.1018.v1}.
+
+\bibitem{Mas90}
+P.~Massart,
+\emph{The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality},
+Ann.\ Probab.\ \textbf{18} (1990), 1269--1283. \url{https://doi.org/10.1214/aop/1176990746}
+
+\bibitem{NZ26}
+M.~Nutz and C.~Zhong,
+\emph{Entropic regularization of Monge's problem},
+preprint, 2026, arXiv:2604.21578v2.
+
+\bibitem{Ros52}
+M.~Rosenblatt,
+\emph{Limit theorems associated with variants of the von Mises statistic},
+Ann.\ Math.\ Statist.\ \textbf{23} (1952), 617--623. \url{https://doi.org/10.1214/aoms/1177729341}
+
+\bibitem{San15}
+F.~Santambrogio,
+\emph{Optimal Transport for Applied Mathematicians},
+Progr.\ Nonlinear Differential Equations Appl.\ \textbf{87}, Birkh\"auser, 2015. \url{https://doi.org/10.1007/978-3-319-20828-2}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

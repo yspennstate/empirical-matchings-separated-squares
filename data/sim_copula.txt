@@ -1,0 +1,19 @@
+seed 7
+S=2, n=1000, 60 samples, 60000 edges (51s)
+  Spearman rho(a,b) = +0.0298;  P(|b-a|>1/4) = 0.5531  (independence 0.5625, guaranteed >= 0.3694)
+  4x4 binned total variation from independence: 0.0135  (bound 0.1931)
+  5x5 binned total variation from independence: 0.0145  (bound 0.1931)
+  binned density k (rows: a cells, columns: b cells):
+    1.034  0.987  0.994  0.951
+    1.037  0.995  0.992  0.995
+    0.985  0.970  1.033  1.031
+    0.922  0.992  1.045  1.037
+  differences of k/D along a: 12 of 12 positive, range [0.043, 0.107]
+  differences of k/D along b: 12 of 12 negative, range [-0.103, -0.038]
+  binomial standard error of k per cell about 0.016
+S=2, n=  100, 600 samples: Spearman +0.0308, P(|b-a|>1/4) 0.5521
+S=2, n=  400, 150 samples: Spearman +0.0313, P(|b-a|>1/4) 0.5513
+S=2, n= 1000,  30 samples: Spearman +0.0276, P(|b-a|>1/4) 0.5541
+S=2, n= 2000,  10 samples: Spearman +0.0322, P(|b-a|>1/4) 0.5535
+S=20.0, n=1000, 20 samples (20000 edges): Spearman +0.0108, P(|b-a|>1/4) 0.5591
+S=1.05, n=1000, 20 samples (20000 edges): Spearman +0.0975, P(|b-a|>1/4) 0.5300
